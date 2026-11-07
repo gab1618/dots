@@ -40,10 +40,12 @@ Rectangle {
     return " "
   }
 
+  readonly property var formatedPowerPercentage: Math.round(powerPercentage * 100)
+
   Label {
     id: clock
 
-    text: `${getChargingIcon()}${getBatteryIcon()} ${powerPercentage * 100}%`
+    text: `${getChargingIcon()}${getBatteryIcon()} ${formatedPowerPercentage}%`
     anchors.top: parent.top
     anchors.bottom: parent.bottom
 
