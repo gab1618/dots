@@ -10,10 +10,16 @@ hl.bind(vars.main_mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(vars.main_mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(vars.main_mod .. " + F",  hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
-hl.bind(vars.main_mod .. " + l",  hl.dsp.focus({ direction = "left" }))
-hl.bind(vars.main_mod .. " + h", hl.dsp.focus({ direction = "right" }))
+-- Horizontal is inverted for some reason
+hl.bind(vars.main_mod .. " + l",  hl.dsp.focus({ direction = "right" }))
+hl.bind(vars.main_mod .. " + h", hl.dsp.focus({ direction = "left" }))
 hl.bind(vars.main_mod .. " + k",    hl.dsp.focus({ direction = "up" }))
 hl.bind(vars.main_mod .. " + j",  hl.dsp.focus({ direction = "down" }))
+
+hl.bind(vars.main_mod .. " + SHIFT + l",  hl.dsp.window.swap({ direction = "right" }))
+hl.bind(vars.main_mod .. " + SHIFT + h", hl.dsp.window.swap({ direction = "left" }))
+hl.bind(vars.main_mod .. " + SHIFT + k",    hl.dsp.window.swap({ direction = "up" }))
+hl.bind(vars.main_mod .. " + SHIFT + j",  hl.dsp.window.swap({ direction = "down" }))
 
 hl.bind(vars.main_mod .. " + S",  hl.dsp.exec_cmd("hyprshot -m region --raw | swappy -f -"))
 
@@ -27,6 +33,12 @@ end
 
 hl.bind(vars.main_mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(vars.main_mod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+
+hl.bind(vars.main_mod .. "+ RIGHT", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(vars.main_mod .. "+ LEFT", hl.dsp.focus({ workspace = "e-1" }))
+
+hl.bind(vars.main_mod .. " + SHIFT + RIGHT", hl.dsp.window.move({ workspace = "e+1" }))
+hl.bind(vars.main_mod .. " + SHIFT + LEFT", hl.dsp.window.move({ workspace = "e-1" }))
 
 hl.bind(vars.main_mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(vars.main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
