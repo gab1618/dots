@@ -3,19 +3,9 @@ vim.lsp.enable(servers)
 
 local capabilities = require('blink.cmp').get_lsp_capabilities()
 
-vim.lsp.config("rust_analyzer", { capabilities = capabilities })
-
-vim.lsp.config("ts_ls", { capabilities = capabilities })
-
-vim.lsp.config("svelte", { capabilities = capabilities })
-
-vim.lsp.config("astro", { capabilities = capabilities })
-
-vim.lsp.config("texlab", { capabilities = capabilities })
-
-vim.lsp.config("lua_ls", { capabilities = capabilities })
-
-vim.lsp.config("gopls", { capabilities = capabilities })
+for _, server in pairs(servers)  do
+  vim.lsp.config(server, { capabilities = capabilities })
+end
 
 vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action, { desc = "LSP code action" })
 vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, { desc = "Format" })
