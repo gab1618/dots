@@ -1,3 +1,5 @@
+require('vim._core.ui2').enable()
+
 vim.cmd.colorscheme "catppuccin"
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
